@@ -1,0 +1,157 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Minimum Linear Readings for Voltage-Denominator Recovery}
+\author{Letin Cervis}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(L\) be the grounded Laplacian of a connected graph, and suppose the total
+energy is available for every integer current. We determine the minimum
+number of fixed integer linear measurements of the voltage needed to
+recover its common denominator by taking the least common multiple of
+the observed denominators. For each prime dividing \(\det L\), the answer
+uses the dimension of the kernel of \(L\) modulo that prime and the
+largest anisotropic subspace for an induced quadratic form. The proof
+applies to all symmetric integer matrices with positive determinant.
+\end{abstract}
+
+\section{Measurement model and result}
+Let \(L\) be a symmetric integer \(d\times d\) matrix with determinant
+\(T>0\). Given a current \(b\in\mathbb Z^d\), the voltage is
+\(v=L^{-1}b\in\mathbb Q^d\). For \(u\in\mathbb Q\), write \(\den(u)\)
+for its positive reduced denominator, and put
+\[
+D(v)=\lcm_{1\le i\le d}\den(v_i).
+\]
+The energy convention is \(E(b)=b^{\mathsf T}v\), with no factor of \(1/2\).
+Choose \(k\) integer rows \(c_1,\ldots,c_k\in\mathbb Z^d\) once, independently
+of the current. They succeed if for every \(b\)
+\begin{equation}\label{eq:recovery}
+ D(v)=\lcm\bigl(\den(E(b)),\den(c_1^{\mathsf T}v),\ldots,
+                    \den(c_k^{\mathsf T}v)\bigr).
+\end{equation}
+The output is the denominator, not \(v\) itself. This model does not
+include adaptive measurements or a decoder that sees the full rational
+values.
+
+For \(p\mid T\), write \(K_p=\ker(L\bmod p)\subseteq\mathbb F_p^d\) and
+\(r_p=\dim_{\mathbb F_p}K_p\). For \(x\in K_p\), define
+\[
+ Q_p(x)=\frac{\widetilde x^{\mathsf T}L\widetilde x}{p}\pmod p,
+\]
+where \(\widetilde x\) is any integer lift. The quotient is integral.
+Replacing the lift by \(\widetilde x+py\) changes the quotient by
+\(2y^{\mathsf T}L\widetilde x+py^{\mathsf T}Ly\equiv0\pmod p\).
+This also covers characteristic two. Let \(\alpha_p\) be the maximum
+dimension of a subspace \(W\le K_p\) on which \(Q_p(x)=0\) implies \(x=0\).
+
+\begin{theorem}\label{thm:main}
+The minimum number of additional rows satisfying \eqref{eq:recovery} is
+\[
+ k_{\min}=\max_{p\mid T}(r_p-\alpha_p).
+\]
+The maximum of the empty set is zero.
+\end{theorem}
+
+\section{Proof}
+\begin{lemma}\label{lem:prime}
+The rows satisfy \eqref{eq:recovery} for all currents if and only if, for
+each \(p\mid T\), \(Q_p\) has no nonzero zero in
+\(K_p\cap\bigcap_j\ker(c_j^{\mathsf T}\bmod p)\).
+\end{lemma}
+\begin{proof}
+If the local test fails at \(x\ne0\), let \(w=\widetilde x/p\).
+The current \(b'=L\widetilde x/p\) is integral and \(D(w)=p\).
+Its readings are integral by the local linear conditions. The energy is
+\(\widetilde x^{\mathsf T}L\widetilde x/p^2\), which is integral by
+\(Q_p(x)=0\). This contradicts \eqref{eq:recovery}.
+
+Conversely, take a voltage \(v\) for which the observed least common
+multiple \(M\) is smaller than \(D=D(v)\). All observations are integer
+linear forms in \(v\) for this fixed current, so \(M\mid D\).
+Choose \(p\mid D/M\); by the adjugate identity \(D\mid T\).
+Then \(w=(D/p)v=\widetilde x/p\) with \(\widetilde x=Dv\) integral.
+The minimality of \(D\) implies \(\widetilde x\bmod p\ne0\).
+The scaled current \((D/p)b\) is integral, so
+\(\widetilde x\bmod p\) lies in \(K_p\).
+Since \(M\mid D/p\), the linear readings of \(w\) are integral.
+The energy of \(w\) is \((D/p)^2E(b)\) and is also integral. Its
+expression as \(\widetilde x^{\mathsf T}L\widetilde x/p^2\) gives
+\(Q_p(\widetilde x\bmod p)=0\). This is a nonzero common zero in the local
+test.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If \(k\) rows succeed, their restrictions to \(K_p\) have joint rank at
+most \(k\), so their common kernel has dimension at least \(r_p-k\).
+By Lemma~\ref{lem:prime} this kernel is anisotropic for \(Q_p\),
+and therefore \(k\ge r_p-\alpha_p\) for every \(p\mid T\).
+
+For the converse, choose an anisotropic subspace \(W_p\) of dimension
+\(\alpha_p\) in each \(K_p\). The quotient \(K_p/W_p\) has dimension
+\(r_p-\alpha_p\), so its coordinate functionals pull back to that many
+linear forms on \(K_p\) with common kernel \(W_p\). Extend them to
+\(\mathbb F_p^d\), and pad with zero rows to the maximum count if needed.
+Apply the Chinese remainder theorem entry by entry to obtain the same
+\(k_{\min}\) integer rows with these prescribed reductions at every
+\(p\mid T\). The local tests pass by construction. If \(T=1\), all voltages
+are integral by the adjugate identity and no readings are needed.
+\end{proof}
+
+\section{Example: one mixed reading across several cycles}
+Join cycles of lengths \(p_1^2,\ldots,p_r^2\), for distinct primes \(p_i\),
+at their single common grounded vertex. For a cycle of length \(n=p^2\)
+the reduced Laplacian is tridiagonal with diagonal 2 and off-diagonals
+\(-1\). Its determinant is \(n\) (by the tridiagonal determinant
+recurrence), and its mod-\(p\) kernel is the line generated by
+\((1,2,\ldots,n-1)\), by the discrete second-difference recurrence.
+The integer lift has quadratic numerator \(n(n-1)\). Thus \(Q_p\) is
+zero on this line and \(r_p-\alpha_p=1\). Other components are invertible
+at this \(p\). Theorem~\ref{thm:main} therefore gives exactly one added
+reading for the joined graph, however many cycles it has.
+
+A concrete reading is the sum of the first-neighbor voltages, one from
+each cycle. The cycle equations modulo \(\mathbb Z\) imply
+\(v_j\equiv jv_1\pmod{\mathbb Z}\), so the denominator of \(v_1\) is the
+common denominator for that cycle. It divides the cycle length.
+Fractions with pairwise coprime denominators have sum with denominator
+their product: for each prime dividing a denominator, no other summand
+can cancel its contribution at that prime. The mixed reading alone
+therefore has the required denominator. If each added reading is
+restricted to a single vertex, at least one per cycle is needed:
+a current supported on an unmeasured cycle can give a voltage of
+denominator \(p\) with integral energy by Lemma~\ref{lem:prime}.
+This illustrates why the admissible class of integer linear readings
+matters.
+
+\section{Formal statement and context}
+The grounded Laplacian of a connected graph is a symmetric integer
+matrix of positive determinant, which is the hypothesis of
+Theorem~\ref{thm:main}. The traditional graph critical-group pairing
+provides a complementary interpretation: the order of a current class
+is the common voltage denominator, and the energy corresponds to
+self-pairing modulo integers; see Shokrieh~\cite{shokrieh}.
+The argument above works directly over integer and rational vectors
+and does not assume a classification of finite quadratic forms.
+
+The accompanying Lean source exports
+\texttt{VoltageDenominator.a4\_voltage\_denominator}.
+Its statement is the matrix form of Theorem~\ref{thm:main}, including
+the actual rational denominators and both directions of optimality.
+The graph specialization and the cycle example are given here in
+ordinary mathematical form.
+
+\begin{thebibliography}{9}
+\bibitem{shokrieh}
+F. Shokrieh, \emph{The monodromy pairing and discrete logarithm
+on the Jacobian of finite graphs}, Journal of Mathematical Cryptology
+4 (2010), 43--56. \href{https://arxiv.org/abs/0907.4764}{arXiv:0907.4764}.
+\end{thebibliography}
+\end{document}
